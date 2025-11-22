@@ -56,40 +56,6 @@ export default function ExploreScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-gray-50 dark:bg-gray-900">
-      {/* Header */}
-      <View className="bg-white dark:bg-gray-800 px-4 py-4 shadow-sm">
-        <View className="flex-row items-center justify-between mb-4">
-          <View className="flex-1">
-            <View className="flex-row items-center mb-1">
-              <MaterialCommunityIcons name="compass-outline" size={24} color="#6366f1" style={{ marginRight: 8 }} />
-              <Text className="text-2xl font-bold text-gray-900 dark:text-white">
-                Explore
-              </Text>
-            </View>
-            <Text className="text-sm text-gray-600 dark:text-gray-400">
-              Discover what's happening nearby
-            </Text>
-          </View>
-        </View>
-
-        {/* Search Bar */}
-        <View className="flex-row items-center bg-gray-100 dark:bg-gray-700 rounded-2xl px-4 py-3">
-          <Ionicons name="search-outline" size={20} color="#9ca3af" style={{ marginRight: 10 }} />
-          <TextInput
-            placeholder="Search topics, places, events..."
-            placeholderTextColor="#9ca3af"
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            className="flex-1 text-gray-900 dark:text-white text-base"
-          />
-          {searchQuery.length > 0 && (
-            <TouchableOpacity onPress={() => setSearchQuery('')}>
-              <Ionicons name="close-circle" size={20} color="#9ca3af" />
-            </TouchableOpacity>
-          )}
-        </View>
-      </View>
-
       {/* Content */}
       <ScrollView
         className="flex-1"
@@ -98,6 +64,40 @@ export default function ExploreScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
       >
+        {/* Header */}
+        <View className="bg-white dark:bg-gray-800 px-4 py-4 shadow-sm">
+          <View className="flex-row items-center justify-between mb-4">
+            <View className="flex-1">
+              <View className="flex-row items-center mb-1">
+                <MaterialCommunityIcons name="compass-outline" size={24} color="#6366f1" style={{ marginRight: 8 }} />
+                <Text className="text-2xl font-bold text-gray-900 dark:text-white">
+                  Explore
+                </Text>
+              </View>
+              <Text className="text-sm text-gray-600 dark:text-gray-400">
+                Discover what's happening nearby
+              </Text>
+            </View>
+          </View>
+
+          {/* Search Bar */}
+          <View className="flex-row items-center bg-gray-100 dark:bg-gray-700 rounded-2xl px-4 py-2">
+            <Ionicons name="search-outline" size={20} color="#9ca3af" style={{ marginRight: 10 }} />
+            <TextInput
+              placeholder="Search topics, places, events..."
+              placeholderTextColor="#9ca3af"
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              className="flex-1 text-gray-900 dark:text-white text-base"
+            />
+            {searchQuery.length > 0 && (
+              <TouchableOpacity onPress={() => setSearchQuery('')}>
+                <Ionicons name="close-circle" size={20} color="#9ca3af" />
+              </TouchableOpacity>
+            )}
+          </View>
+        </View>
+
         {/* Trending Topics */}
         <View className="px-4 py-4">
           <View className="flex-row items-center justify-between mb-4">
