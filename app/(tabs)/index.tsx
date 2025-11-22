@@ -69,10 +69,9 @@ export default function HomeScreen() {
           </View>
           <View className="flex-row items-center gap-2">
             <TouchableOpacity
-              className="bg-purple-50 dark:bg-purple-900/30 p-3 rounded-xl"
               onPress={() => router.push('/(modals)/settings')}
             >
-              <MaterialCommunityIcons name="fire" size={20} color="#a855f7" />
+              <MaterialCommunityIcons name="fire" size={24} color="#a855f7" />
             </TouchableOpacity>
           </View>
         </View>
