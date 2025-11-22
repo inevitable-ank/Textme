@@ -1,8 +1,9 @@
-import { View, Text, ScrollView, TouchableOpacity, RefreshControl } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, RefreshControl, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { LinearGradient } from 'expo-linear-gradient';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -46,27 +47,36 @@ export default function HomeScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-gray-50 dark:bg-gray-900">
+    <SafeAreaView className="flex-1 bg-gradient-to-b from-indigo-50 to-gray-50 dark:from-gray-900 dark:to-gray-900">
       {/* Header */}
-      <View className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 py-3">
+      <View className="bg-white dark:bg-gray-800 px-4 py-4 shadow-sm">
         <View className="flex-row items-center justify-between">
           <View className="flex-1">
-            <Text className="text-2xl font-bold text-gray-900 dark:text-white">
-              Nearby
-            </Text>
-            <View className="flex-row items-center mt-1">
-              <Ionicons name="location" size={14} color="#6366f1" />
-              <Text className="text-sm text-gray-600 dark:text-gray-400 ml-1">
-                Within 2 km
+            <View className="flex-row items-center mb-1">
+              <View className="bg-gradient-to-r from-indigo-500 to-purple-500 p-1.5 rounded-lg mr-2">
+                <MaterialCommunityIcons name="radar" size={20} color="#ffffff" />
+              </View>
+              <Text className="text-2xl font-bold text-gray-900 dark:text-white">
+                Nearby
               </Text>
             </View>
+            <View className="flex-row items-center mt-1">
+              <View className="bg-indigo-100 dark:bg-indigo-900/50 px-2 py-1 rounded-full flex-row items-center">
+                <Ionicons name="location-sharp" size={12} color="#6366f1" />
+                <Text className="text-xs font-medium text-indigo-600 dark:text-indigo-400 ml-1">
+                  Within 2 km
+                </Text>
+              </View>
+            </View>
           </View>
-          <TouchableOpacity
-            className="bg-indigo-100 dark:bg-indigo-900 px-4 py-2 rounded-full flex-row items-center"
-            onPress={() => router.push('/(modals)/settings')}
-          >
-            <Ionicons name="settings-outline" size={18} color="#6366f1" />
-          </TouchableOpacity>
+          <View className="flex-row items-center gap-2">
+            <TouchableOpacity
+              className="bg-indigo-50 dark:bg-indigo-900/30 p-3 rounded-xl"
+              onPress={() => router.push('/(modals)/settings')}
+            >
+              <Ionicons name="options" size={20} color="#6366f1" />
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
 
@@ -82,62 +92,66 @@ export default function HomeScreen() {
           {mockPosts.map((post, index) => (
             <TouchableOpacity
               key={post.id}
-              className={`bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-700 ${index !== mockPosts.length - 1 ? 'mb-4' : ''}`}
+              className={`bg-white dark:bg-gray-800 rounded-3xl p-5 shadow-lg border border-gray-100/50 dark:border-gray-700/50 ${index !== mockPosts.length - 1 ? 'mb-4' : ''}`}
               activeOpacity={0.7}
               onPress={() => router.push(`/(tabs)/post/${post.id}` as any)}
+              style={styles.cardShadow}
             >
               {/* Post Content */}
-              <Text className="text-gray-900 dark:text-white text-base leading-6 mb-3">
+              <Text className="text-gray-900 dark:text-white text-base leading-7 mb-4 font-normal">
                 {post.content}
               </Text>
 
               {/* Post Meta */}
-              <View className="flex-row items-center justify-between">
+              <View className="flex-row items-center justify-between mb-4">
                 <View className="flex-row items-center">
-                  <View className="flex-row items-center mr-4">
-                    <Ionicons name="location-outline" size={14} color="#9ca3af" />
-                    <Text className="text-xs text-gray-500 dark:text-gray-400 ml-1">
+                  <View className="bg-purple-50 dark:bg-purple-900/30 px-3 py-1.5 rounded-full flex-row items-center mr-3">
+                    <MaterialCommunityIcons name="map-marker-radius" size={14} color="#a855f7" />
+                    <Text className="text-xs font-semibold text-purple-600 dark:text-purple-400 ml-1">
                       {post.distance}
                     </Text>
                   </View>
-                  <Text className="text-xs text-gray-500 dark:text-gray-400">
-                    {post.time}
-                  </Text>
+                  <View className="flex-row items-center">
+                    <Ionicons name="time-outline" size={14} color="#9ca3af" />
+                    <Text className="text-xs text-gray-500 dark:text-gray-400 ml-1 font-medium">
+                      {post.time}
+                    </Text>
+                  </View>
                 </View>
               </View>
 
               {/* Actions */}
-              <View className="flex-row items-center justify-between mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
-                <TouchableOpacity className="flex-row items-center">
-                  <View className="bg-green-100 dark:bg-green-900 p-2 rounded-full mr-2">
-                    <Ionicons name="arrow-up" size={18} color="#10b981" />
+              <View className="flex-row items-center justify-around pt-4 border-t border-gray-100 dark:border-gray-700">
+                <TouchableOpacity className="flex-1 flex-row items-center justify-center">
+                  <View className="bg-emerald-50 dark:bg-emerald-900/30 p-2.5 rounded-xl mr-2">
+                    <MaterialCommunityIcons name="thumb-up" size={18} color="#10b981" />
                   </View>
-                  <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <Text className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
                     {post.upvotes}
                   </Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity className="flex-row items-center">
-                  <View className="bg-red-100 dark:bg-red-900 p-2 rounded-full mr-2">
-                    <Ionicons name="arrow-down" size={18} color="#ef4444" />
+                <TouchableOpacity className="flex-1 flex-row items-center justify-center">
+                  <View className="bg-rose-50 dark:bg-rose-900/30 p-2.5 rounded-xl mr-2">
+                    <MaterialCommunityIcons name="thumb-down" size={18} color="#f43f5e" />
                   </View>
-                  <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <Text className="text-sm font-bold text-rose-600 dark:text-rose-400">
                     {post.downvotes}
                   </Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity className="flex-row items-center">
-                  <View className="bg-blue-100 dark:bg-blue-900 p-2 rounded-full mr-2">
-                    <Ionicons name="chatbubble-outline" size={18} color="#3b82f6" />
+                <TouchableOpacity className="flex-1 flex-row items-center justify-center">
+                  <View className="bg-blue-50 dark:bg-blue-900/30 p-2.5 rounded-xl mr-2">
+                    <MaterialCommunityIcons name="comment-text" size={18} color="#3b82f6" />
                   </View>
-                  <Text className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <Text className="text-sm font-bold text-blue-600 dark:text-blue-400">
                     {post.comments}
                   </Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity className="flex-row items-center">
-                  <View className="bg-gray-100 dark:bg-gray-700 p-2 rounded-full">
-                    <Ionicons name="flag-outline" size={18} color="#6b7280" />
+                <TouchableOpacity className="flex-row items-center justify-center px-2">
+                  <View className="bg-amber-50 dark:bg-amber-900/30 p-2.5 rounded-xl">
+                    <MaterialCommunityIcons name="share-variant" size={18} color="#f59e0b" />
                   </View>
                 </TouchableOpacity>
               </View>
@@ -148,12 +162,37 @@ export default function HomeScreen() {
 
       {/* Floating Action Button */}
       <TouchableOpacity
-        className="absolute bottom-6 right-6 bg-indigo-600 dark:bg-indigo-500 w-14 h-14 rounded-full items-center justify-center shadow-lg"
-        activeOpacity={0.8}
+        className="absolute bottom-8 right-6 w-16 h-16 rounded-2xl items-center justify-center shadow-2xl"
+        activeOpacity={0.85}
         onPress={() => router.push('/(modals)/create-post')}
+        style={styles.fabShadow}
       >
-        <Ionicons name="add" size={28} color="#ffffff" />
+        <LinearGradient
+          colors={['#8b5cf6', '#6366f1', '#3b82f6']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          className="w-full h-full rounded-2xl items-center justify-center"
+        >
+          <MaterialCommunityIcons name="plus-circle" size={32} color="#ffffff" />
+        </LinearGradient>
       </TouchableOpacity>
     </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  cardShadow: {
+    shadowColor: '#6366f1',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 12,
+    elevation: 8,
+  },
+  fabShadow: {
+    shadowColor: '#6366f1',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.3,
+    shadowRadius: 16,
+    elevation: 12,
+  },
+});
