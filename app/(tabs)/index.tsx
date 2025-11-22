@@ -71,10 +71,10 @@ export default function HomeScreen() {
           </View>
           <View className="flex-row items-center gap-2">
             <TouchableOpacity
-              className="bg-indigo-50 dark:bg-indigo-900/30 p-3 rounded-xl"
+              className="bg-purple-50 dark:bg-purple-900/30 p-3 rounded-xl"
               onPress={() => router.push('/(modals)/settings')}
             >
-              <Ionicons name="options" size={20} color="#6366f1" />
+              <MaterialCommunityIcons name="fire" size={20} color="#a855f7" />
             </TouchableOpacity>
           </View>
         </View>
@@ -122,34 +122,31 @@ export default function HomeScreen() {
 
               {/* Actions */}
               <View className="flex-row items-center justify-around pt-4 border-t border-gray-100 dark:border-gray-700">
-                <TouchableOpacity className="flex-1 flex-row items-center justify-center">
-                  <View className="bg-emerald-50 dark:bg-emerald-900/30 p-2.5 rounded-xl mr-2">
-                    <MaterialCommunityIcons name="thumb-up" size={18} color="#10b981" />
+                <TouchableOpacity className="flex-row items-center">
+                  <View className="bg-pink-50 dark:bg-pink-900/30 p-2.5 rounded-xl mr-2">
+                    <MaterialCommunityIcons name="heart" size={20} color="#ec4899" />
                   </View>
-                  <Text className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                  <Text className="text-sm font-bold text-pink-600 dark:text-pink-400">
                     {post.upvotes}
                   </Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity className="flex-1 flex-row items-center justify-center">
-                  <View className="bg-rose-50 dark:bg-rose-900/30 p-2.5 rounded-xl mr-2">
-                    <MaterialCommunityIcons name="thumb-down" size={18} color="#f43f5e" />
+                <TouchableOpacity className="flex-row items-center">
+                  <View className="bg-indigo-50 dark:bg-indigo-900/30 p-2.5 rounded-xl mr-2">
+                    <Ionicons name="chatbubble-ellipses-outline" size={20} color="#6366f1" />
                   </View>
-                  <Text className="text-sm font-bold text-rose-600 dark:text-rose-400">
-                    {post.downvotes}
-                  </Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity className="flex-1 flex-row items-center justify-center">
-                  <View className="bg-blue-50 dark:bg-blue-900/30 p-2.5 rounded-xl mr-2">
-                    <MaterialCommunityIcons name="comment-text" size={18} color="#3b82f6" />
-                  </View>
-                  <Text className="text-sm font-bold text-blue-600 dark:text-blue-400">
+                  <Text className="text-sm font-bold text-indigo-600 dark:text-indigo-400">
                     {post.comments}
                   </Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity className="flex-row items-center justify-center px-2">
+                <TouchableOpacity className="flex-row items-center justify-center">
+                  <View className="bg-teal-50 dark:bg-teal-900/30 p-2.5 rounded-xl">
+                    <MaterialCommunityIcons name="repeat-variant" size={20} color="#14b8a6" />
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity className="flex-row items-center justify-center">
                   <View className="bg-amber-50 dark:bg-amber-900/30 p-2.5 rounded-xl">
                     <MaterialCommunityIcons name="share-variant" size={18} color="#f59e0b" />
                   </View>
@@ -162,18 +159,18 @@ export default function HomeScreen() {
 
       {/* Floating Action Button */}
       <TouchableOpacity
-        className="absolute bottom-8 right-6 w-16 h-16 rounded-2xl items-center justify-center shadow-2xl"
+        className="absolute bottom-8 right-6 items-center justify-center"
         activeOpacity={0.85}
         onPress={() => router.push('/(modals)/create-post')}
-        style={styles.fabShadow}
+        style={styles.fabButton}
       >
         <LinearGradient
           colors={['#8b5cf6', '#6366f1', '#3b82f6']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
-          className="w-full h-full rounded-2xl items-center justify-center"
+          style={styles.fabGradient}
         >
-          <MaterialCommunityIcons name="plus-circle" size={32} color="#ffffff" />
+          <Ionicons name="chatbubble-outline" size={28} color="#ffffff" />
         </LinearGradient>
       </TouchableOpacity>
     </SafeAreaView>
@@ -188,11 +185,21 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
     elevation: 8,
   },
-  fabShadow: {
+  fabButton: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
     shadowColor: '#6366f1',
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.3,
     shadowRadius: 16,
     elevation: 12,
+  },
+  fabGradient: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
