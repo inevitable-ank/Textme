@@ -152,7 +152,7 @@ export default function ExploreScreen() {
               key={post.id}
               className={`bg-white dark:bg-gray-800 rounded-3xl p-5 shadow-lg border border-gray-100/50 dark:border-gray-700/50 ${index !== popularPosts.length - 1 ? 'mb-4' : 'mb-6'}`}
               activeOpacity={0.7}
-              onPress={() => router.push(`/(tabs)/post/${post.id}` as any)}
+              onPress={() => router.push(`/post/${post.id}` as any)}
               style={styles.cardShadow}
             >
               {/* Category Badge */}
