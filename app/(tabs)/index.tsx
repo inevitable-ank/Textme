@@ -53,9 +53,7 @@ export default function HomeScreen() {
         <View className="flex-row items-center justify-between">
           <View className="flex-1">
             <View className="flex-row items-center mb-1">
-              <View className="bg-gradient-to-r from-indigo-500 to-purple-500 p-1.5 rounded-lg mr-2">
-                <MaterialCommunityIcons name="radar" size={20} color="#ffffff" />
-              </View>
+              <MaterialCommunityIcons name="radar" size={24} color="#6366f1" style={{ marginRight: 8 }} />
               <Text className="text-2xl font-bold text-gray-900 dark:text-white">
                 Nearby
               </Text>
@@ -123,33 +121,25 @@ export default function HomeScreen() {
               {/* Actions */}
               <View className="flex-row items-center justify-around pt-4 border-t border-gray-100 dark:border-gray-700">
                 <TouchableOpacity className="flex-row items-center">
-                  <View className="bg-pink-50 dark:bg-pink-900/30 p-2.5 rounded-xl mr-2">
-                    <MaterialCommunityIcons name="heart" size={20} color="#ec4899" />
-                  </View>
-                  <Text className="text-sm font-bold text-pink-600 dark:text-pink-400">
+                  <MaterialCommunityIcons name="heart" size={24} color="#ec4899" style={{ marginRight: 8 }} />
+                  <Text className="text-base font-bold text-pink-600 dark:text-pink-400">
                     {post.upvotes}
                   </Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity className="flex-row items-center">
-                  <View className="bg-indigo-50 dark:bg-indigo-900/30 p-2.5 rounded-xl mr-2">
-                    <Ionicons name="chatbubble-ellipses-outline" size={20} color="#6366f1" />
-                  </View>
-                  <Text className="text-sm font-bold text-indigo-600 dark:text-indigo-400">
+                  <Ionicons name="chatbubble-ellipses-outline" size={24} color="#6366f1" style={{ marginRight: 8 }} />
+                  <Text className="text-base font-bold text-indigo-600 dark:text-indigo-400">
                     {post.comments}
                   </Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity className="flex-row items-center justify-center">
-                  <View className="bg-teal-50 dark:bg-teal-900/30 p-2.5 rounded-xl">
-                    <MaterialCommunityIcons name="repeat-variant" size={20} color="#14b8a6" />
-                  </View>
+                  <MaterialCommunityIcons name="repeat-variant" size={24} color="#14b8a6" />
                 </TouchableOpacity>
 
                 <TouchableOpacity className="flex-row items-center justify-center">
-                  <View className="bg-amber-50 dark:bg-amber-900/30 p-2.5 rounded-xl">
-                    <MaterialCommunityIcons name="share-variant" size={18} color="#f59e0b" />
-                  </View>
+                  <MaterialCommunityIcons name="share-variant" size={24} color="#f59e0b" />
                 </TouchableOpacity>
               </View>
             </TouchableOpacity>
