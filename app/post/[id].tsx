@@ -4,10 +4,12 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function PostDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams();
+  const colorScheme = useColorScheme();
   const [commentText, setCommentText] = useState('');
   const [isLiked, setIsLiked] = useState(false);
   const [isDisliked, setIsDisliked] = useState(false);
@@ -93,11 +95,13 @@ export default function PostDetailScreen() {
     }
   };
 
+  const backgroundColor = colorScheme === 'dark' ? '#111827' : '#f9fafb';
+  
   return (
-    <SafeAreaView className="flex-1 bg-gray-50 dark:bg-gray-900">
+    <SafeAreaView style={{ flex: 1, backgroundColor }} className="flex-1">
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        className="flex-1"
+        style={{ flex: 1, backgroundColor }}
       >
         {/* Header */}
         <View className="bg-white dark:bg-gray-800 px-4 py-3 shadow-sm border-b border-gray-100 dark:border-gray-700">

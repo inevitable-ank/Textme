@@ -8,6 +8,8 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  // Match explore screen background to prevent white flash
+  const backgroundColor = colorScheme === 'dark' ? '#111827' : '#f9fafb';
 
   return (
     <Tabs
@@ -15,6 +17,7 @@ export default function TabLayout() {
         tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
         tabBarButton: HapticTab,
+        contentStyle: { backgroundColor },
       }}>
       <Tabs.Screen
         name="index"

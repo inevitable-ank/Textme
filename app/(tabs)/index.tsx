@@ -4,10 +4,13 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function HomeScreen() {
   const router = useRouter();
   const [refreshing, setRefreshing] = useState(false);
+  const colorScheme = useColorScheme();
+  const isDark = colorScheme === 'dark';
 
   // Mock data - will be replaced with real data later
   const mockPosts = [
@@ -46,10 +49,21 @@ export default function HomeScreen() {
     setTimeout(() => setRefreshing(false), 1000);
   };
 
+  const gradientColors = isDark ? ['#111827', '#111827'] as const : ['#eef2ff', '#f9fafb'] as const;
+  // Match Stack background to prevent white flash during navigation transitions
+  const fallbackBg = isDark ? '#111827' : '#f9fafb';
+
   return (
-    <SafeAreaView className="flex-1 bg-gradient-to-b from-indigo-50 to-gray-50 dark:from-gray-900 dark:to-gray-900">
-      {/* Header */}
-      <View className="bg-white dark:bg-gray-800 px-4 py-4 shadow-sm">
+    <View style={{ flex: 1, backgroundColor: fallbackBg }}>
+      <LinearGradient
+        colors={gradientColors}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 0, y: 1 }}
+        style={{ flex: 1 }}
+      >
+        <SafeAreaView style={{ flex: 1, backgroundColor: 'transparent' }}>
+        {/* Header */}
+        <View className="bg-white dark:bg-gray-800 px-4 py-4 shadow-sm">
         <View className="flex-row items-center justify-between">
           <View className="flex-1">
             <View className="flex-row items-center mb-1">
@@ -162,7 +176,9 @@ export default function HomeScreen() {
           <Ionicons name="chatbubble-outline" size={28} color="#ffffff" />
         </LinearGradient>
       </TouchableOpacity>
-    </SafeAreaView>
+        </SafeAreaView>
+      </LinearGradient>
+    </View>
   );
 }
 
